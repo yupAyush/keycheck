@@ -1,0 +1,305 @@
+/* App-specific doodle styles */
+
+
+/* Ensure proper border width for doodle styles */
+
+.border-3 {
+    border-width: 3px;
+}
+
+
+/* Highlighter effect for active elements */
+
+.highlighter {
+    background: linear-gradient(120deg, transparent 0%, var(--highlighter) 0%, var(--highlighter) 100%, transparent 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 40%;
+    background-position: 0 88%;
+}
+
+
+/* Enhanced paper texture with more depth */
+
+.paper-texture {
+    position: relative;
+}
+
+.paper-texture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("../src/assets/image.jpg");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+/* Sketchy hover effect for interactive elements */
+
+.sketchy-hover {
+    transition: all 0.2s ease;
+}
+
+.sketchy-hover:hover {
+    transform: rotate(-1deg) scale(1.02);
+}
+
+.sketchy-hover:active {
+    transform: rotate(1deg) scale(0.98);
+}
+
+
+/* Hand-drawn focus ring */
+
+.doodle-focus:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--highlighter), 4px 4px 0 var(--ink);
+}
+
+
+/* Wobbly animation for decorative elements */
+
+@keyframes wobble {
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+.wobble {
+    animation: wobble 2s ease-in-out infinite;
+}
+
+
+/* Scribble fill animation */
+
+@keyframes scribbleFill {
+    0% {
+        background-size: 0% 100%;
+    }
+    100% {
+        background-size: 100% 100%;
+    }
+}
+
+.scribble-fill {
+    background: linear-gradient(90deg, var(--highlighter) 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    animation: scribbleFill 0.5s ease-out forwards;
+}
+
+
+/* Doodle shadow variations */
+
+.shadow-doodle-soft {
+    box-shadow: 2px 2px 0 var(--ink), 4px 4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.shadow-doodle-hard {
+    box-shadow: 4px 4px 0 var(--ink), 6px 6px 0 rgba(0, 0, 0, 0.2);
+}
+
+
+/* Tape effect for sticky notes */
+
+.tape {
+    position: relative;
+}
+
+.tape::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 80px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Sticky note rotation variations */
+
+.sticky-note-1 {
+    transform: rotate(-2deg);
+}
+
+.sticky-note-2 {
+    transform: rotate(1deg);
+}
+
+.sticky-note-3 {
+    transform: rotate(-1deg);
+}
+
+.sticky-note-4 {
+    transform: rotate(2deg);
+}
+
+
+/* Marker underline effect */
+
+.marker-underline {
+    position: relative;
+    display: inline;
+}
+
+.marker-underline::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 2px;
+    height: 8px;
+    background: var(--highlighter);
+    z-index: -1;
+    opacity: 0.6;
+    border-radius: 2px;
+    transform: rotate(-1deg);
+}
+
+
+/* Pencil scratch animation */
+
+@keyframes pencilScratch {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+    25% {
+        transform: translateX(2px) rotate(1deg);
+    }
+    50% {
+        transform: translateX(-1px) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(1px) rotate(0.5deg);
+    }
+    100% {
+        transform: translateX(0) rotate(0deg);
+    }
+}
+
+.pencil-scratch {
+    animation: pencilScratch 0.3s ease-in-out;
+}
+
+
+/* Floating animation */
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+
+/* Drift animation for background elements */
+
+@keyframes drift {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(10px, -5px) rotate(5deg);
+    }
+    50% {
+        transform: translate(5px, 10px) rotate(-3deg);
+    }
+    75% {
+        transform: translate(-10px, 5px) rotate(2deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+}
+
+.drift {
+    animation: drift 8s ease-in-out infinite;
+}
+
+
+/* Squiggle line animation */
+
+@keyframes squiggle {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: 100;
+    }
+}
+
+.squiggle-line {
+    stroke-dasharray: 5, 5;
+    animation: squiggle 2s linear infinite;
+}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 640px) {
+    .doodle-card {
+        padding: 1rem;
+    }
+    .doodle-tab {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+    .doodle-btn {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+}
+
+
+/* Print styles */
+
+@media print {
+    body {
+        background: white !important;
+    }
+    .doodle-card {
+        box-shadow: none !important;
+        border: 2px solid black !important;
+    }
+}
+
+
+/* Custom scrollbar for models list */
+
+.max-h-40::-webkit-scrollbar {
+    width: 8px;
+}
+
+.max-h-40::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.max-h-40::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.max-h-40::-webkit-scrollbar-thumb:hover {
+    background: var(--highlighter);
+}

@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Indie+Flower&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+     :root {
+        --background: 48 33% 96%;
+        --foreground: 0 0% 10%;
+        --card: 48 33% 96%;
+        --card-foreground: 0 0% 10%;
+        --popover: 48 33% 96%;
+        --popover-foreground: 0 0% 10%;
+        --primary: 0 0% 10%;
+        --primary-foreground: 48 33% 96%;
+        --secondary: 54 100% 62%;
+        --secondary-foreground: 0 0% 10%;
+        --muted: 48 20% 90%;
+        --muted-foreground: 0 0% 40%;
+        --accent: 54 100% 62%;
+        --accent-foreground: 0 0% 10%;
+        --destructive: 0 70% 50%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 0 0% 10%;
+        --input: 0 0% 10%;
+        --ring: 54 100% 62%;
+        --radius: 0.625rem;
+        /* Doodle custom colors */
+        --paper: #f5f0e6;
+        --ink: #1a1a1a;
+        --highlighter: #ffeb3b;
+        --success: #4caf50;
+        --error: #f44336;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        font-family: 'Gochi Hand', cursive;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Gochi Hand', cursive;
+        background-color: var(--paper);
+        background-image: url("../src/assets/image.jpg");
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    /* Doodle border styles */
+    .doodle-border {
+        border: 3px solid var(--ink);
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    }
+    .doodle-border-sm {
+        border: 2px solid var(--ink);
+        border-radius: 20px 200px 20px 200px / 200px 20px 200px 20px;
+    }
+    .doodle-border-lg {
+        border: 4px solid var(--ink);
+        border-radius: 300px 20px 300px 20px / 20px 300px 20px 300px;
+    }
+    /* Doodle button styles */
+    .doodle-btn {
+        @apply relative px-6 py-3 font-bold text-lg transition-all duration-200;
+        border: 3px solid var(--ink);
+        border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 4px 4px 0 var(--ink);
+    }
+    .doodle-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 var(--ink);
+    }
+    .doodle-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--ink);
+    }
+    .doodle-btn-primary {
+        background: var(--highlighter);
+    }
+    .doodle-btn-active {
+        background: var(--highlighter);
+        box-shadow: 2px 2px 0 var(--ink);
+        transform: translate(2px, 2px);
+    }
+    /* Doodle input styles */
+    .doodle-input {
+        @apply w-full px-4 py-3 text-lg outline-none;
+        border: 3px solid var(--ink);
+        border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+        background: rgba(255, 255, 255, 0.7);
+        font-family: 'Indie Flower', cursive;
+    }
+    .doodle-input:focus {
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 0 0 4px rgba(255, 235, 59, 0.3);
+    }
+    /* Doodle card styles */
+    .doodle-card {
+        @apply p-6;
+        border: 3px solid var(--ink);
+        border-radius: 20px 300px 20px 300px / 300px 20px 300px 20px;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: 6px 6px 0 var(--ink);
+    }
+    /* Doodle tab styles */
+    .doodle-tab {
+        @apply px-4 py-2 font-bold text-base transition-all duration-200;
+        border: 2px solid var(--ink);
+        border-radius: 15px 15px 0 0 / 15px 15px 0 0;
+        background: var(--paper);
+        color: var(--ink);
+        transform: translateY(2px);
+    }
+    .doodle-tab:hover {
+        background: rgba(255, 235, 59, 0.3);
+    }
+    .doodle-tab-active {
+        background: var(--highlighter);
+        border-bottom: none;
+        transform: translateY(0);
+        z-index: 10;
+    }
+    /* Hand-drawn underline */
+    .doodle-underline {
+        position: relative;
+        display: inline-block;
+    }
+    .doodle-underline::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--ink);
+        border-radius: 50% 50% 50% 50% / 100% 100% 0 0;
+        transform: rotate(-1deg);
+    }
+    /* Scribble animation */
+    @keyframes scribble {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        25% {
+            transform: rotate(1deg);
+        }
+        75% {
+            transform: rotate(-1deg);
+        }
+    }
+    .scribble-hover:hover {
+        animation: scribble 0.3s ease-in-out infinite;
+    }
+    /* Shake animation for errors */
+    @keyframes shake {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+            transform: translateX(-3px) rotate(-1deg);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+            transform: translateX(3px) rotate(1deg);
+        }
+    }
+    .shake {
+        animation: shake 0.5s ease-in-out;
+    }
+    /* Success pulse */
+    @keyframes successPulse {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    .success-pulse {
+        animation: successPulse 0.6s ease-in-out;
+    }
+    /* Doodle checkbox/checkmark */
+    .doodle-checkmark {
+        @apply inline-flex items-center justify-center;
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--success);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        color: var(--success);
+        font-size: 24px;
+        font-weight: bold;
+    }
+    /* Doodle cross */
+    .doodle-cross {
+        @apply inline-flex items-center justify-center;
+        width: 40px;
+        height: 40px;
+        border: 3px solid var(--error);
+        border-radius: 40% 60% 60% 40% / 60% 40% 60% 40%;
+        color: var(--error);
+        font-size: 24px;
+        font-weight: bold;
+    }
+}
+
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--paper);
+    border-left: 2px solid var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ink);
+    border-radius: 20px;
+    border: 2px solid var(--paper);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--highlighter);
+    border-color: var(--ink);
+}
