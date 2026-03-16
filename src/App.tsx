@@ -554,7 +554,7 @@ function App() {
             transition={{ type: "spring", stiffness: 200, damping: 20 }}
           >
             <h1 className="text-6xl font-doodle font-bold text-yellow-400 mb-2">
-              <span className="doodle-underline">Key</span>Check
+              <span className="doodle-underline">check</span>key
             </h1>
             <p className="text-lg text-white font-handwritten">
               Test your API keys with a sketch! 
